@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Direction Name: Console Rack Telemetry
+ * Palette: Matte off-white canvas, white panels, recessed slate-green wells,
+ *          carbon ink, muted graphite ink, 1px rules, single restrained console green accent.
+ * Typography: Plus Jakarta Sans (UI/Display) + JetBrains Mono (Telemetry/Code).
+ * Layout Concept: Left-aligned asymmetric developer workbench with immediate above-the-fold controls.
+ * Memorable Principle: Hardware VRAM budget strip directly coupled to Start Server and model export.
+ */
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-canvas: oklch(97.2% 0.004 148);
+  --color-surface: oklch(100% 0 0);
+  --color-well: oklch(94.6% 0.005 148);
+  --color-ink: oklch(18.5% 0.008 150);
+  --color-ink-secondary: oklch(35% 0.01 150);
+  --color-ink-muted: oklch(45.5% 0.011 150);
+  --color-rule: oklch(88.2% 0.007 148);
+  --color-rule-strong: oklch(78% 0.01 148);
+
+  --color-accent: oklch(45.5% 0.125 148);
+  --color-accent-hover: oklch(39.5% 0.12 148);
+  --color-accent-soft: oklch(94% 0.025 148);
+  --color-accent-ink: oklch(100% 0 0);
+
+  --color-danger: oklch(48.5% 0.17 26);
+  --color-danger-soft: oklch(95.5% 0.022 26);
+  --color-warn: oklch(53% 0.13 68);
+  --color-warn-soft: oklch(96% 0.03 75);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --shadow-overlay: 0 2px 6px oklch(18.5% 0.012 148 / 0.06), 0 12px 28px oklch(18.5% 0.012 148 / 0.1);
+  --shadow-popover: 0 1px 3px oklch(18.5% 0.012 148 / 0.06), 0 6px 16px oklch(18.5% 0.012 148 / 0.08);
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-accent);
+  --muted: var(--color-well);
+  --border: var(--color-rule);
+  --ring: var(--color-accent);
+  --destructive: var(--color-danger);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@keyframes shake-inline {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake {
+  animation: shake-inline 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
