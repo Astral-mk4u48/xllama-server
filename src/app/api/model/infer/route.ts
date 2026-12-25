@@ -56,8 +56,8 @@ export async function POST(request: Request) {
     }
   }
 
-  let model = getRegisteredModel(parsed.data.modelId);
-  if (!model && parsed.data.model) {
+  const model = parsed.data.model ?? getRegisteredModel(parsed.data.modelId);
+  if (parsed.data.model) {
     const check = validateTrainedModel(parsed.data.model);
     if (!check.valid) {
       return NextResponse.json(
@@ -65,8 +65,9 @@ export async function POST(request: Request) {
         { status: 422, headers: rateLimitHeaders(rate) }
       );
     }
-    registerTrainedModel(parsed.data.model);
-    model = parsed.data.model;
+    if (!getRegisteredModel(parsed.data.model.modelId)) {
+      registerTrainedModel(parsed.data.model);
+    }
   }
 
   if (!model) {

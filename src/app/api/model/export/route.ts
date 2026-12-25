@@ -62,11 +62,7 @@ export async function POST(request: Request) {
     }
   }
 
-  let model = getRegisteredModel(parsed.data.modelId);
-  if (!model && parsed.data.model) {
-    model = parsed.data.model;
-    registerTrainedModel(model);
-  }
+  const model = parsed.data.model ?? getRegisteredModel(parsed.data.modelId);
 
   if (!model) {
     recordWarningEvent("export.blocked", "Export requested with no trained model loaded.");
@@ -83,6 +79,10 @@ export async function POST(request: Request) {
       { error: "Export blocked: model failed integrity validation.", validation },
       { status: 422, headers: rateLimitHeaders(rate) }
     );
+  }
+
+  if (parsed.data.model && !getRegisteredModel(model.modelId)) {
+    registerTrainedModel(model);
   }
 
   const slug =
